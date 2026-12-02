@@ -1,0 +1,677 @@
+/* ==========================================================================
+   TAREFA 2.2: RESET UNIVERSAL, VARIÁVEIS DE PALETA E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+:root {
+    --cor-primaria: #1e1b4b;      /* Azul Índigo Profundo */
+    --cor-secundaria: #7c3aed;    /* Roxo Vibrante */
+    --cor-destaque: #3b82f6;      /* Azul Elétrico */
+    --cor-fundo: #f8fafc;         /* Cinza Claro Suave */
+    --cor-fundo-alt: #ede9fe;     /* Lavanda Suave Alternativo */
+    --cor-texto: #1e293b;         /* Texto Principal */
+    --cor-texto-suave: #475569;   /* Texto Secundário */
+    --cor-branco: #ffffff;
+    --cor-borda: #cbd5e1;
+    --sombra-card: 0 4px 12px rgba(30, 27, 75, 0.08);
+    --sombra-hover: 0 10px 24px rgba(124, 58, 237, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.secao-padrao {
+    padding: 4.5rem 0;
+}
+
+.secao-alternativa {
+    background-color: var(--cor-fundo-alt);
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--cor-primaria);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.descricao-secao {
+    max-width: 760px;
+    margin: 0 auto 2.5rem auto;
+    text-align: center;
+    color: var(--cor-texto-suave);
+}
+
+.subtitulo-secao {
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+    margin: 3rem 0 1.5rem 0;
+    text-align: center;
+}
+
+/* ==========================================================================
+   TAREFA 2.3: MENU SUPERIOR FIXO (POSITION STICKY & Z-INDEX)
+   ========================================================================== */
+#cabecalho-principal {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.header-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--cor-branco);
+    font-size: 1.35rem;
+}
+
+.menu-lista {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.menu-lista a {
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.menu-lista a:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-branco);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   TAREFA 2.3 & 2.5: HERO SECTION, GRADIENTES E CARROSSEL SCROLL SNAP
+   ========================================================================== */
+.hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #5b21b6 60%, #2563eb 100%);
+    color: var(--cor-branco);
+    padding: 4.5rem 0;
+}
+
+.hero-texto {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 3.5rem auto;
+}
+
+.hero-texto h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+}
+
+.hero-texto p {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    color: #e2e8f0;
+}
+
+/* Botão CTA com Linear-Gradient e Microinteração */
+.btn-cta {
+    display: inline-block;
+    background: linear-gradient(90deg, #3b82f6 0%, #7c3aed 100%);
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.6);
+    opacity: 0.95;
+}
+
+/* Galeria / Carrossel com CSS Scroll Snap */
+.destaques-galeria h2 {
+    color: var(--cor-branco);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.carrossel-container {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+}
+
+.carrossel-item {
+    flex: 0 0 340px;
+    scroll-snap-align: start;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.carrossel-item:hover {
+    transform: translateY(-5px);
+}
+
+.carrossel-item img {
+    width: 100%;
+    height: 200px;
+}
+
+.carrossel-item figcaption {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: #f1f5f9;
+}
+
+/* ==========================================================================
+   SEÇÃO SOBRE NÓS: PILARES E GRADE DE ESPECIALISTAS
+   ========================================================================== */
+.pilares-empresa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-pilar {
+    background-color: var(--cor-branco);
+    padding: 1.75rem;
+    border-radius: 10px;
+    border-top: 4px solid var(--cor-secundaria);
+    box-shadow: var(--sombra-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-pilar:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-hover);
+}
+
+.card-pilar h3 {
+    color: var(--cor-secundaria);
+    margin-bottom: 0.75rem;
+}
+
+.grade-especialistas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card-equipe {
+    background-color: var(--cor-branco);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--sombra-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-equipe:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
+}
+
+.card-equipe img {
+    width: 100%;
+    height: 280px;
+}
+
+.card-equipe-info {
+    padding: 1.5rem;
+}
+
+.card-equipe-info h4 {
+    font-size: 1.25rem;
+    color: var(--cor-primaria);
+}
+
+.card-equipe-info .cargo {
+    color: var(--cor-secundaria);
+    font-size: 0.9rem;
+    margin: 0.3rem 0 0.8rem 0;
+}
+
+/* ==========================================================================
+   TAREFA 2.4 & 2.5: SERVIÇOS, SVGs INLINE E TABELA ZEBRADA
+   ========================================================================== */
+.lista-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.card-servico {
+    background-color: var(--cor-branco);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--sombra-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
+}
+
+/* Estilização de SVG Inline via CSS (stroke / fill / hover) */
+.icone-svg {
+    transition: transform 0.3s ease, stroke 0.3s ease, fill 0.3s ease;
+}
+
+.logo-svg {
+    stroke: var(--cor-destaque);
+}
+
+.logo-link:hover .logo-svg {
+    transform: rotate(12deg) scale(1.1);
+    stroke: var(--cor-branco);
+}
+
+.icone-servico {
+    stroke: var(--cor-secundaria);
+    margin-bottom: 1rem;
+}
+
+.card-servico:hover .icone-servico {
+    stroke: var(--cor-destaque);
+    transform: scale(1.15);
+}
+
+.card-servico h3 {
+    margin-bottom: 0.75rem;
+    color: var(--cor-primaria);
+}
+
+/* Tabela Comparativa Zebrada */
+.tabela-wrapper {
+    overflow-x: auto;
+    background-color: var(--cor-branco);
+    border-radius: 10px;
+    box-shadow: var(--sombra-card);
+    padding: 1.5rem;
+}
+
+.tabela-planos {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-planos caption {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    margin-bottom: 1rem;
+}
+
+.tabela-planos th,
+.tabela-planos td {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--cor-borda);
+}
+
+.tabela-planos thead th {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+.tabela-planos tbody th {
+    background-color: #f5f3ff;
+    color: var(--cor-primaria);
+}
+
+/* Efeito Zebrado com :nth-child(even) */
+.tabela-planos tbody tr:nth-child(even) {
+    background-color: #f5f3ff;
+}
+
+.tabela-planos tbody tr:hover {
+    background-color: #ede9fe;
+    transition: background-color 0.2s ease;
+}
+
+.tabela-planos tfoot th,
+.tabela-planos tfoot td {
+    background-color: #ddd6fe;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+/* ==========================================================================
+   TAREFA 2.3: BLOG & BADGES SOBREPOSTAS (POSITION RELATIVE / ABSOLUTE)
+   ========================================================================== */
+.blog-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.form-pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-pesquisa input {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+}
+
+.btn-secundario {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    border: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background-color: var(--cor-secundaria);
+}
+
+.categorias-blog ul {
+    list-style: none;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.categorias-blog a {
+    text-decoration: none;
+    background-color: var(--cor-branco);
+    color: var(--cor-primaria);
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid var(--cor-borda);
+    font-size: 0.9rem;
+transition: all 0.3s ease;
+}
+.categorias-blog a:hover {
+background-color: var(--cor-secundaria);
+color: var(--cor-branco);
+border-color: var(--cor-secundaria);
+}
+.lista-artigos {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+}
+.card-blog {
+background-color: var(--cor-branco);
+border-radius: 10px;
+overflow: hidden;
+box-shadow: var(--sombra-card);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-blog:hover {
+transform: translateY(-6px);
+box-shadow: var(--sombra-hover);
+}
+/* Container Relativo e Badge Absoluta */
+.capa-artigo {
+position: relative;
+height: 210px;
+}
+.capa-artigo img {
+width: 100%;
+height: 100%;
+}
+.badge-categoria {
+position: absolute;
+top: 12px;
+left: 12px;
+background-color: var(--cor-secundaria);
+color: var(--cor-branco);
+font-size: 0.8rem;
+font-weight: 700;
+padding: 0.35rem 0.75rem;
+border-radius: 20px;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.conteudo-artigo {
+padding: 1.5rem;
+}
+.meta-artigo {
+font-size: 0.85rem;
+color: var(--cor-texto-suave);
+margin-bottom: 0.5rem;
+}
+.conteudo-artigo h3 {
+font-size: 1.2rem;
+color: var(--cor-primaria);
+margin-bottom: 0.75rem;
+}
+.link-artigo {
+display: inline-block;
+margin-top: 1rem;
+color: var(--cor-secundaria);
+font-weight: 700;
+text-decoration: none;
+transition: transform 0.2s ease, color 0.2s ease;
+}
+.link-artigo:hover {
+color: var(--cor-primaria);
+transform: translateX(4px);
+}
+/* ==========================================================================
+TAREFA 2.4: FORMULÁRIO DE CONTATO COM PSEUDO-CLASSE :FOCUS
+========================================================================== */
+.contato-grid {
+display: grid;
+grid-template-columns: 1.3fr 1fr;
+gap: 2.5rem;
+align-items: start;
+}
+.form-contato fieldset {
+background-color: var(--cor-branco);
+border: 1px solid var(--cor-borda);
+border-radius: 10px;
+padding: 2rem;
+box-shadow: var(--sombra-card);
+}
+.form-contato legend {
+font-weight: 700;
+font-size: 1.15rem;
+color: var(--cor-primaria);
+padding: 0 0.5rem;
+}
+.campo-grupo {
+margin-bottom: 1.25rem;
+}
+.campo-grupo label {
+display: block;
+font-weight: 600;
+margin-bottom: 0.4rem;
+color: var(--cor-primaria);
+}
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+width: 100%;
+padding: 0.75rem;
+border: 1px solid var(--cor-borda);
+border-radius: 6px;
+font-family: inherit;
+font-size: 1rem;
+transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+/* Feedback visual claro no estado :focus */
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus,
+.form-pesquisa input:focus {
+outline: 2px solid var(--cor-destaque);
+border-color: var(--cor-secundaria);
+box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+}
+.campo-checkbox {
+display: flex;
+align-items: flex-start;
+gap: 0.6rem;
+margin-bottom: 1.5rem;
+font-size: 0.9rem;
+}
+.campo-checkbox input {
+margin-top: 0.25rem;
+}
+.btn-enviar {
+width: 100%;
+text-align: center;
+font-size: 1.05rem;
+}
+.info-localizacao {
+background-color: var(--cor-branco);
+padding: 2rem;
+border-radius: 10px;
+box-shadow: var(--sombra-card);
+}
+.info-localizacao h3 {
+color: var(--cor-primaria);
+margin-bottom: 1rem;
+}
+.info-localizacao address {
+font-style: normal;
+line-height: 1.8;
+margin-bottom: 1.5rem;
+}
+.info-localizacao a {
+color: var(--cor-secundaria);
+text-decoration: none;
+}
+.mapa-localizacao iframe {
+width: 100%;
+height: 250px;
+border: 0;
+border-radius: 8px;
+}
+/* ==========================================================================
+RODAPÉ & ÍCONES SOCIAIS SVG
+========================================================================== */
+#rodape-principal {
+background-color: var(--cor-primaria);
+color: #cbd5e1;
+padding: 3.5rem 0 2rem 0;
+}
+.rodape-conteudo {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 2rem;
+margin-bottom: 2.5rem;
+}
+.rodape-col p strong {
+color: var(--cor-branco);
+font-size: 1.1rem;
+}
+.rodape-links,
+.redes-sociais {
+list-style: none;
+margin-top: 0.75rem;
+}
+.rodape-links li,
+.redes-sociais li {
+margin-bottom: 0.5rem;
+}
+.rodape-links a,
+.redes-sociais a {
+color: #cbd5e1;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+transition: color 0.3s ease, transform 0.2s ease;
+}
+.rodape-links a:hover,
+.redes-sociais a:hover {
+color: var(--cor-destaque);
+transform: translateX(3px);
+}
+.redes-sociais a:hover .icone-social {
+transform: scale(1.2);
+color: var(--cor-destaque);
+}
+.rodape-topo {
+text-align: center;
+border-top: 1px solid rgba(255, 255, 255, 0.15);
+padding-top: 1.5rem;
+}
+.btn-topo {
+display: inline-block;
+background-color: rgba(255, 255, 255, 0.1);
+color: var(--cor-branco);
+text-decoration: none;
+padding: 0.6rem 1.2rem;
+border-radius: 6px;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-topo:hover {
+background-color: var(--cor-secundaria);
+transform: translateY(-2px);
+}
+/* ==========================================================================
+RESPONSIVIDADE (DEVTOOLS MOBILE / TABLET)
+========================================================================== */
+@media (max-width: 768px) {
+.hero-texto h1 {
+font-size: 1.9rem;
+}
+.contato-grid {
+grid-template-columns: 1fr;
+}
+.carrossel-item {
+flex: 0 0 85%;
+}
+}
